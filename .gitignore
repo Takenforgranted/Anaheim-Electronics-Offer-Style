@@ -5,3 +5,4 @@ ae-latex/out/main.pdf
 *.aux
 *.log
 *.out
+.workbuddy/
