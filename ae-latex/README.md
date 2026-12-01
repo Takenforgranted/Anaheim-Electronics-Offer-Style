@@ -12,10 +12,9 @@ ae-latex/
 ├─ anaheim-letter.sty     ← 版式内核（坐标、字号、行距、字号、图片位置）
 ├─ build.bat              ← 一键构建：PDF + 高清 PNG
 ├─ assets/                ← 从 HTML 里抽出来的 4 张 PNG（蓝色标志、中央 logo、底部 logo、签名）
-└─ out/                   ← 构建产物
+└─ out/                   ← 构建产物（只留这两个文件）
    ├─ Anaheim_Offer.pdf
-   ├─ Anaheim_Offer.png
-   └─ main.pdf / main.log
+   └─ Anaheim_Offer.png
 ```
 
 ## 构建
@@ -23,8 +22,8 @@ ae-latex/
 双击 `build.bat`，或命令行：
 
 ```
-build.bat        :: 默认 600dpi PNG
-build.bat 300    :: 改成 300dpi
+build.bat        :: 默认 1200dpi PNG
+build.bat 600    :: 改成 600dpi
 ```
 
 产出：
@@ -32,8 +31,10 @@ build.bat 300    :: 改成 300dpi
 | 文件 | 说明 |
 | --- | --- |
 | `out/Anaheim_Offer.pdf` | 矢量 PDF，A4 210×297mm，单页 |
-| `out/Anaheim_Offer.png` | 位图，默认 600dpi → 4961×7016 px |
-| `out/main.log` | 编译日志（有 `Overfull \hbox` 说明某行文字太长） |
+| `out/Anaheim_Offer.png` | 位图，默认 1200dpi → 9922×14032 px（210×297mm） |
+
+构建结束会自动删除 `main.aux` / `main.log` / `main.out` / `main.pdf` 等中间文件；
+若编译失败则保留 `out/main.log` 供排查。
 
 > TikZ 用的是页面绝对定位（`remember picture`），**必须编译两遍**才出图，
 > `build.bat` 已经自动跑了两遍。用编辑器一键编译时若第一遍是白页，再跑一遍即可；
