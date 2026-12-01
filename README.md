@@ -1,6 +1,6 @@
 <p align="right"><sub><i>Katsuragi Lilja, with her Mom Katsuragi Misato, will return in Mobile Suit Gundam: Hathaway's Flash III</i></sub></p>
 
-# Anaheim Electronics · 任命信模板（LaTeX）
+# Anaheim Electronics Offer 物料制作模板（LaTeX & HTML）
 
 先构建了一份网页版（HTML/CSS）的「阿纳海姆正式Offer」，
 之后使用latex1:1 复刻成可参数化的 LaTeX 模板：
