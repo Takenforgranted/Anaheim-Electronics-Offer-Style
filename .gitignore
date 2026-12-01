@@ -1,0 +1,7 @@
+ae-latex/out/main.aux
+ae-latex/out/main.log
+ae-latex/out/main.out
+ae-latex/out/main.pdf
+*.aux
+*.log
+*.out

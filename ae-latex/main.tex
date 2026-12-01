@@ -1,0 +1,104 @@
+% =====================================================================
+%  Anaheim Electronics — Formal Appointment Letter
+%  主文件：只在这里改内容，版式全部由 anaheim-letter.sty 控制
+%
+%  编译：双击 build.bat（或执行 build.bat 300 输出 300dpi 位图）
+%  输出：out/Anaheim_Offer.pdf（矢量）+ out/Anaheim_Offer.png（默认 600dpi）
+%
+%  提示：
+%   * 正文段落里的 \\ 表示「手动换行」，与原 HTML 的 <br> 一一对应。
+%     一行太长会像原网页一样溢出（编译日志里报 Overfull \hbox），
+%     这时在该行合适的位置加一个 \\ 即可。
+%   * TikZ 用的是绝对定位，必须编译两遍才出图；build.bat 已代劳。
+% =====================================================================
+\documentclass[a4paper]{article}
+\usepackage{anaheim-letter}
+
+% ---------------------------------------------------------------- PDF 属性
+\hypersetup{
+  pdftitle  = {Anaheim Electronics — Formal Appointment Letter},
+  pdfsubject= {Formal Employment Invitation},
+  pdfauthor = {Anaheim Electronics}
+}
+
+% =====================================================================
+%  一、可自定义字段（下面这些值就是原 HTML 中的默认内容）
+% =====================================================================
+
+% ---- 文件编号 ----------------------------------------------------------
+\newcommand{\AECode}{U.C.0114}
+
+% ---- 收件人 ------------------------------------------------------------
+\newcommand{\AEName}{Katsuragi Lilja}        % 全名
+\newcommand{\AESurname}{Lilja}               % 姓（用于称谓行）
+\newcommand{\AEHonorific}{Miss.}             % 称谓：Mr. / Ms. / Dr. ...
+\newcommand{\AERole}{Pilot}                  % 职位
+\newcommand{\AECity}{Stockholm, Sweden}      % 驻地
+\newcommand{\AEPostalCode}{Postal Code: 0114514}
+\newcommand{\AERegion}{Earth Sphere}
+
+% ---- 公司 --------------------------------------------------------------
+\newcommand{\AECompany}{Anaheim Electronics}
+\newcommand{\AECompanyMark}{\AECompany®}     % 带注册商标符号的写法
+
+% ---- 日期 --------------------------------------------------------------
+\newcommand{\AEOnboardingDate}{10 January 2027}
+\newcommand{\AEReplyDeadline}{03 January 2027}
+
+% =====================================================================
+%  二、版面上的文字（一般无需改动，改完记得别破坏 \\ 的换行位置）
+% =====================================================================
+
+% ---- 页首 --------------------------------------------------------------
+\newcommand{\AEHeading}{FORMAL APPOINTMENT LETTER}
+\newcommand{\AEBrand}{\AECompanyMark}
+
+% ---- 右上角收件人栏（每一项都会跟着上面「一」里的字段自动更新）--------
+\newcommand{\AERecipient}{%
+  \AECode\\\AEName\\\AERole\\\AECity\\\AEPostalCode\\\AERegion}
+% 如果想完全手写这六行，把这行注释掉、改用下面这种写法即可：
+% \newcommand{\AERecipient}{U.C.0114\\Katsuragi Lilja\\Pilot\\Stockholm, Sweden\\Postal Code: 0114514\\Earth Sphere}
+
+% ---- 称谓 / 主题 -------------------------------------------------------
+\newcommand{\AESalutation}{Dear \AEHonorific\ \AESurname,}
+\newcommand{\AESubject}{Subject: Formal Employment Invitation}
+
+% ---- 正文三段（\\ = 换行，与原文逐行对应）-----------------------------
+\newcommand{\AEParaOne}{%
+  It is our great pleasure to formally extend this offer for you to join \AECompany\\
+  as a full-time \AERole. Your skill, professionalism and commitment have impressed our\\
+  recruitment panel, and we believe you will make valuable contributions to our mobile\\
+  suit operations team.}
+
+\newcommand{\AEParaTwo}{%
+  Your official onboarding date is scheduled for \AEOnboardingDate. You will be stationed\\
+  at our terrestrial branch in \AECity, where you will undertake mobile suit\\
+  piloting duties, operational evaluations and mission-readiness training. The company\\
+  will provide the necessary equipment, working facilities, welfare benefits and regular\\
+  professional training to support your role.}
+
+\newcommand{\AEParaThree}{%
+  Please confirm your acceptance of this invitation by replying before \AEReplyDeadline.\\
+  Should you have any questions regarding pilot duties, operational requirements or\\
+  working arrangements, please feel free to contact our human resources department.}
+
+\newcommand{\AEWelcome}{We sincerely welcome you to become a member of \AECompany.}
+
+% ---- 联系方式块 --------------------------------------------------------
+\newcommand{\AEContact}{%
+  AE Corporation\\
+  Von Braun City, Moon | Universal Century\\
+  Tel: UC-001-7890 | Fax: UC-001-7891 |\\
+  E-mail: admin@anaheim-elec.uc}
+
+% ---- 落款 --------------------------------------------------------------
+\newcommand{\AESignOff}{Sincerely}
+\newcommand{\AESignRole}{Head of Human Resources}
+\newcommand{\AESignCompany}{\AECompanyMark}
+
+% =====================================================================
+%  三、出图（无需改动）
+% =====================================================================
+\begin{document}
+\AErender
+\end{document}
